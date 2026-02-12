@@ -1,277 +1,333 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <title>For Sakshi 💖</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta charset="UTF-8">
+<title>For Sakshi 💐</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: 'Georgia', serif;
-    }
+<!-- OLD ENGLISH / CALLIGRAPHY FONTS -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Great+Vibes&display=swap" rel="stylesheet">
 
-    body {
-      height: 100vh;
-      overflow: hidden;
-      background: linear-gradient(135deg, #fff0f5, #ffe4e1);
-    }
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 
-    /* ---------- PAGE BASE ---------- */
-    .page {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: opacity 1.2s ease, transform 1.2s ease;
-    }
+/* ---------- BODY ---------- */
+body {
+  height: 100vh;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at top, #fff9f2, #f6e7d8),
+    repeating-linear-gradient(45deg, rgba(255,255,255,.08) 0 2px, transparent 2px 6px);
+  color: #4a2c2a;
+  font-family: 'Playfair Display', serif;
+}
 
-    .hidden {
-      opacity: 0;
-      pointer-events: none;
-      transform: scale(0.95);
-    }
+/* ---------- PAGE ---------- */
+.page {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: 1.3s ease;
+}
 
-    /* ---------- ENVELOPE ---------- */
-    .envelope-container {
-      text-align: center;
-    }
+.hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.95);
+}
 
-    .envelope {
-      position: relative;
-      width: 320px;
-      height: 220px;
-      background: #fff;
-      border-radius: 8px;
-      box-shadow: 0 15px 40px rgba(0,0,0,0.2);
-      overflow: hidden;
-    }
+/* ---------- ENVELOPE ---------- */
+.envelope {
+  width: 320px;
+  height: 220px;
+  background: linear-gradient(#fffaf3, #f3e6d6);
+  border-radius: 10px;
+  position: relative;
+  box-shadow: 0 20px 45px rgba(0,0,0,0.25);
+  border: 2px solid #d6b88c;
+}
 
-    .envelope-body {
-      position: absolute;
-      inset: 0;
-      background: #fff;
-      z-index: 1;
-    }
+.flap {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(#f1dcc1, #e3c9a1);
+  clip-path: polygon(0 0, 100% 0, 50% 58%);
+  transform-origin: top;
+  transition: 1.3s ease;
+}
 
-    .envelope-heart {
-      position: absolute;
-      bottom: 30px;
-      left: 50%;
-      transform: translateX(-50%);
-      font-size: 30px;
-      z-index: 2;
-    }
+.envelope.open .flap {
+  transform: rotateX(-180deg);
+}
 
-    /* FLAP */
-    .flap {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: #f8c8dc;
-      clip-path: polygon(0 0, 100% 0, 50% 60%);
-      transform-origin: top center;
-      transform: rotateX(0deg);
-      transition: transform 1.2s ease;
-      z-index: 3;
-    }
+.envelope-heart {
+  position: absolute;
+  bottom: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 30px;
+}
 
-    .envelope.open .flap {
-      transform: rotateX(-180deg);
-    }
+/* ---------- BUTTON ---------- */
+.open-btn {
+  margin-top: 30px;
+  padding: 14px 36px;
+  font-size: 18px;
+  background: linear-gradient(135deg, #b89b5e, #d9b97e);
+  color: #3b241c;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  font-family: 'Playfair Display', serif;
+  box-shadow: 0 10px 25px rgba(184,155,94,0.6);
+}
 
-    /* BUTTON */
-    .open-btn {
-      margin-top: 30px;
-      padding: 14px 32px;
-      font-size: 18px;
-      background: linear-gradient(135deg, #ff5f9e, #ff3366);
-      color: white;
-      border: none;
-      border-radius: 30px;
-      cursor: pointer;
-      box-shadow: 0 8px 20px rgba(255,51,102,0.4);
-      transition: transform 0.3s ease;
-    }
+/* ---------- LETTER PAGE ---------- */
+.letter-page {
+  flex-direction: column;
+  padding: 18px;
+  text-align: center;
+}
 
-    .open-btn:hover {
-      transform: scale(1.08);
-    }
+/* ---------- LETTER BOX ---------- */
+.message-box {
+  background:
+    radial-gradient(circle, #fffaf2, #f1e3cd);
+  border: 3px solid #d6b88c;
+  border-radius: 30px;
+  max-width: 760px;
+  width: 100%;
+  padding: 40px;
+  box-shadow: 0 25px 60px rgba(0,0,0,0.25);
+  animation: parchmentZoom 1.6s ease;
+}
 
-    /* ---------- PAGE 2 ---------- */
-    .letter-page {
-      flex-direction: column;
-      padding: 20px;
-      text-align: center;
-    }
+/* ---------- NAME ---------- */
+.name {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(48px, 8vw, 70px);
+  color: #8b3a2b;
+  margin-bottom: 20px;
+  animation: glow 2.5s infinite alternate, typing 3s steps(14) 1;
+  white-space: nowrap;
+  overflow: hidden;
+  border-right: 3px solid #c19a6b;
+  display: inline-block;
+}
 
-    .message-box {
-      background: rgba(255,255,255,0.9);
-      padding: 30px;
-      border-radius: 22px;
-      max-width: 650px;
-      box-shadow: 0 15px 40px rgba(0,0,0,0.15);
-      animation: fadeInUp 1.5s ease forwards;
-      z-index: 2;
-    }
+/* ---------- MESSAGE ---------- */
+.message-box p {
+  font-size: clamp(20px, 4.5vw, 26px);
+  line-height: 1.85;
+  margin-top: 20px;
+  animation: letterGrow 2s ease;
+}
 
-    .message-box h1 {
-      color: #d6336c;
-      margin-bottom: 15px;
-      font-size: 34px;
-    }
+/* ---------- PHOTOS ---------- */
+.photos {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 30px;
+}
 
-    .message-box p {
-      color: #444;
-      font-size: 18px;
-      line-height: 1.7;
-      margin-bottom: 20px;
-    }
+.photos img {
+  width: min(280px, 90vw);
+  height: 340px;
+  object-fit: cover;
+  border-radius: 20px;
+  border: 4px solid #d6b88c;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+}
 
-    .photos {
-      display: flex;
-      gap: 20px;
-      justify-content: center;
-      flex-wrap: wrap;
-      margin-top: 15px;
-    }
+/* ---------- HEARTS ---------- */
+.heart {
+  position: absolute;
+  color: #b23a48;
+  animation: floatUp linear forwards;
+}
 
-    .photos img {
-      width: 220px;
-      height: 260px;
-      object-fit: cover;
-      border-radius: 18px;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
-      transition: transform 0.4s ease;
-    }
+/* ---------- SPARKLES ---------- */
+.sparkle {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  background: gold;
+  border-radius: 50%;
+  box-shadow: 0 0 12px gold;
+  animation: sparkle 3s infinite;
+}
 
-    .photos img:hover {
-      transform: scale(1.05);
-    }
+/* ---------- DOLPHINS ---------- */
+.dolphin {
+  position: absolute;
+  font-size: 30px;
+  animation: swim 12s linear infinite;
+}
 
-    /* ---------- HEARTS ---------- */
-    .heart {
-      position: absolute;
-      color: #ff4d6d;
-      animation: floatUp linear forwards;
-      opacity: 0.8;
-    }
+/* ---------- POPUP ---------- */
+.popup {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.65);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: .7s;
+  z-index: 99;
+}
 
-    @keyframes floatUp {
-      from {
-        transform: translateY(100vh) scale(1);
-        opacity: 1;
-      }
-      to {
-        transform: translateY(-10vh) scale(1.4);
-        opacity: 0;
-      }
-    }
+.popup.show {
+  opacity: 1;
+}
 
-    /* ---------- SPARKLES ---------- */
-    .sparkle {
-      position: absolute;
-      width: 4px;
-      height: 4px;
-      background: white;
-      border-radius: 50%;
-      box-shadow: 0 0 8px rgba(255,255,255,0.9);
-      animation: sparkle 3s infinite ease-in-out;
-    }
+.popup-content {
+  background: radial-gradient(circle, #fffaf2, #f1e3cd);
+  padding: 45px;
+  border-radius: 35px;
+  border: 3px solid #d6b88c;
+  text-align: center;
+}
 
-    @keyframes sparkle {
-      0%,100% { opacity: 0.3; transform: scale(0.5); }
-      50% { opacity: 1; transform: scale(1.3); }
-    }
+.popup-content h2 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 56px;
+  color: #8b3a2b;
+}
 
-    @keyframes fadeInUp {
-      from { opacity: 0; transform: translateY(40px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-  </style>
+/* ---------- ANIMATIONS ---------- */
+@keyframes glow {
+  from { text-shadow: 0 0 10px #d6b88c; }
+  to { text-shadow: 0 0 35px #b89b5e; }
+}
+
+@keyframes typing {
+  from { width: 0 }
+  to { width: 100% }
+}
+
+@keyframes letterGrow {
+  from { transform: scale(0.9); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes parchmentZoom {
+  from { transform: scale(0.7); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes floatUp {
+  from { transform: translateY(100vh); opacity: 1; }
+  to { transform: translateY(-10vh); opacity: 0; }
+}
+
+@keyframes sparkle {
+  0%,100% { opacity: .3; }
+  50% { opacity: 1; }
+}
+
+@keyframes swim {
+  from { left: -10%; top: 60%; }
+  to { left: 110%; top: 40%; }
+}
+</style>
 </head>
 
 <body>
 
-  <!-- PAGE 1 -->
-  <div class="page" id="page1">
-    <div class="envelope-container">
-      <div class="envelope" id="envelope">
-        <div class="flap"></div>
-        <div class="envelope-body"></div>
-        <div class="envelope-heart">💖</div>
-      </div>
-      <button class="open-btn" onclick="openLetter()">Open the Letter 💌</button>
+<!-- PAGE 1 -->
+<div class="page" id="page1">
+  <div style="text-align:center">
+    <div class="envelope" id="envelope">
+      <div class="flap"></div>
+      <div class="envelope-heart">💌</div>
+    </div>
+    <button class="open-btn" onclick="openLetter()">Open the Letter 💐</button>
+  </div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page hidden letter-page" id="page2">
+  <div class="message-box">
+    <div class="name">Sakshi</div>
+    <p>
+      My Dearest Sakshi,<br><br>
+      On this most auspicious day — your birthday
+      and the celebration of love itself — I find my heart
+      utterly undone by the thought of you.
+      <br><br>
+      Your presence graces my life like poetry,
+      and every moment shared with you feels
+      like a whispered promise of forever.
+      <br><br>
+      Yours, now and always,  
+      with a devotion as endless as time itself ❤️
+    </p>
+
+    <div class="photos">
+      <img src="photo1.jpg">
+      <img src="photo2.jpg">
     </div>
   </div>
+</div>
 
-  <!-- PAGE 2 -->
-  <div class="page hidden letter-page" id="page2">
-    <div class="message-box">
-      <h1>Happy Birthday & Happy Valentine’s Day, Sakshi 💕</h1>
-      <p>
-        My dearest Sakshi,<br><br>
-        Today is extra special because it celebrates **you** — your smile,
-        your warmth, and the love you bring into my life every single day.
-        On your birthday and this Valentine’s Day, I just want you to know
-        how deeply loved and cherished you are.
-        <br><br>
-        You are my happiest thought, my safest place, and my favorite forever.
-        I’m so grateful for every memory we’ve created and every beautiful
-        moment that still lies ahead of us.
-        <br><br>
-        Always yours, with all my heart ❤️
-      </p>
-
-      <div class="photos">
-        <img src="photo1.jpg" alt="Memory 1">
-        <img src="photo2.jpg" alt="Memory 2">
-      </div>
-    </div>
+<!-- POPUP -->
+<div class="popup" id="popup">
+  <div class="popup-content">
+    <h2>I Love You 💝</h2>
   </div>
+</div>
 
-  <script>
-    function openLetter() {
-      const envelope = document.getElementById('envelope');
-      envelope.classList.add('open');
+<script>
+function openLetter() {
+  envelope.classList.add('open');
+  setTimeout(() => {
+    page1.classList.add('hidden');
+    page2.classList.remove('hidden');
+    setTimeout(() => popup.classList.add('show'), 4500);
+  }, 1300);
+}
 
-      setTimeout(() => {
-        document.getElementById('page1').classList.add('hidden');
-        document.getElementById('page2').classList.remove('hidden');
-      }, 1200);
-    }
+setInterval(() => {
+  const h = document.createElement('div');
+  h.className = 'heart';
+  h.innerHTML = '❤️';
+  h.style.left = Math.random()*100+'vw';
+  h.style.fontSize = 16+Math.random()*22+'px';
+  h.style.animationDuration = 4+Math.random()*4+'s';
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),8000);
+}, 450);
 
-    function createHeart() {
-      const heart = document.createElement('div');
-      heart.className = 'heart';
-      heart.innerHTML = '❤️';
-      heart.style.left = Math.random() * 100 + 'vw';
-      heart.style.fontSize = 14 + Math.random() * 24 + 'px';
-      heart.style.animationDuration = 4 + Math.random() * 4 + 's';
-      document.body.appendChild(heart);
+setInterval(() => {
+  const s = document.createElement('div');
+  s.className = 'sparkle';
+  s.style.left = Math.random()*100+'vw';
+  s.style.top = Math.random()*100+'vh';
+  document.body.appendChild(s);
+  setTimeout(()=>s.remove(),4000);
+}, 350);
 
-      setTimeout(() => heart.remove(), 8000);
-    }
-
-    function createSparkle() {
-      const sparkle = document.createElement('div');
-      sparkle.className = 'sparkle';
-      sparkle.style.left = Math.random() * 100 + 'vw';
-      sparkle.style.top = Math.random() * 100 + 'vh';
-      sparkle.style.animationDuration = 2 + Math.random() * 3 + 's';
-      document.body.appendChild(sparkle);
-
-      setTimeout(() => sparkle.remove(), 5000);
-    }
-
-    setInterval(createHeart, 400);
-    setInterval(createSparkle, 300);
-  </script>
+setInterval(() => {
+  const d = document.createElement('div');
+  d.className = 'dolphin';
+  d.innerHTML = '🐬';
+  d.style.top = Math.random()*60+'%';
+  document.body.appendChild(d);
+  setTimeout(()=>d.remove(),12000);
+}, 7000);
+</script>
 
 </body>
 </html>
